@@ -1,5 +1,5 @@
 // Aseprite
-// Copyright (c) 2022-2026  Igara Studio S.A.
+// Copyright (c) 2022-present  Igara Studio S.A.
 //
 // This program is distributed under the terms of
 // the End-User License Agreement for Aseprite.
@@ -13,6 +13,7 @@
 #include "app/ui/font_entry.h"
 
 #include <memory>
+#include <string>
 
 namespace app {
 class CommandExecutionEvent;
@@ -21,7 +22,9 @@ class FontInfo;
 class WritingTextState : public StandbyState,
                          DelayedMouseMoveDelegate {
 public:
-  WritingTextState(Editor* editor, const gfx::Rect& bounds);
+  WritingTextState(Editor* editor,
+                   const gfx::Rect& bounds,
+                   const std::string& initialText = std::string());
   ~WritingTextState();
 
   LeaveAction onLeaveState(Editor* editor, EditorState* newState) override;
